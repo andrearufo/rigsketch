@@ -9,7 +9,7 @@ Draw your guitar rig in the browser: guitars, pedalboard, amps and the cables be
 ## Features
 
 - 100+ assets: Fender, Gibson, PRS, Ibanez, Gretsch, Martin guitars and basses; Marshall, Fender, Vox, Orange, Mesa/Boogie, Peavey, Roland, Boss, Ampeg amps and cabs; Boss, MXR, Ibanez, Dunlop, Electro-Harmonix, ProCo, Klon, Fulltone, Strymon, TC Electronic, Line 6, Digitech and more pedals; multi-FX and rack units.
-- Flat illustrations in the spirit of Guitar Geek: guitars as clean silhouettes in their finish, pedals without tiny print, the name of every item in a caption underneath.
+- Flat illustrations in the spirit of Guitar Geek: guitars as flat drawings in the finish you pick, pedals without tiny print, the name of every item in a caption underneath.
 - Everything snaps to a **20 px grid**.
 - Drag from an output jack to an input jack: the cable **routes itself** with horizontal and vertical runs around your gear. Drag any segment to adjust it.
 - Notes, custom colours and finishes (sunburst, cherry burst…), left-handed guitars, cable labels, free text.
@@ -79,9 +79,11 @@ Assets are data, not drawings: each entry in [`assets/catalog.json`](assets/cata
 | `head`, `combo`, `cab` | amps | `color` (tolex), `panel`, `grille`, `weave`, `knobs`, `speakers`, `logo`, `logoColor`, `logoPos`, `italic` |
 | `text` | free text | `size` |
 
-### Guitar silhouettes
+### Guitar drawings
 
 Guitars are flat silhouettes, one per body shape, filled with the colour or finish: the outline tells a Strat from a Les Paul, no parts are drawn. They are traced from public-domain drawings in [`assets/art/`](assets/art) by [`tools/silhouettes.py`](tools/silhouettes.py), which renders each drawing, fills it, traces it with potrace and scales it to the instrument's real length. To add a shape, drop a CC0 or public-domain drawing in `assets/art/`, add it to `SOURCES` with its real length in mm and a credit, and run `python3 tools/silhouettes.py` (needs Pillow, potrace and Chrome). Models without a free drawing of their own use the closest shape (the ES-335 uses the single cut, the PRS the ST).
+
+The Stratocaster, Les Paul and Telecaster shapes also have a full illustration (neck, pickguard, hardware) in [`assets/art/illustrations/`](assets/art/illustrations), generated with Gemini (Nano Banana) as flat vector art on a green background with the body painted flat magenta. [`tools/illustrations.py`](tools/illustrations.py) keys out the green, traces the magenta body into the path that takes the finish, and keeps the rest as a transparent WebP on top, so any colour still works. To add one, generate an image with the prompt at the top of the script, save it in that folder, add it to `SOURCES` and run `python3 tools/illustrations.py` (needs Pillow and potrace).
 
 Then run the checks and open a pull request:
 
@@ -93,7 +95,7 @@ Extra jacks: `stereo` (second output), `stereoIn` (second input), `loop` (FX sen
 
 ## Credits
 
-Guitar silhouettes traced from public-domain drawings, credited with thanks: Stratocaster, Telecaster and Les Paul by **GDJ**, superstrat and acoustic by **J_Alves** (Openclipart, CC0); SG, Explorer, Flying V, Jag-Stang, Jet and Jazz Bass by **piemaster** (Openclipart and Wikimedia Commons, CC0); Precision Bass from Leo Fender's 1953 US design patent D169062 (public domain).
+Stratocaster, Les Paul and Telecaster illustrations generated with Google Gemini. Guitar silhouettes traced from public-domain drawings, credited with thanks: Stratocaster, Telecaster and Les Paul by **GDJ**, superstrat and acoustic by **J_Alves** (Openclipart, CC0); SG, Explorer, Flying V, Jag-Stang, Jet and Jazz Bass by **piemaster** (Openclipart and Wikimedia Commons, CC0); Precision Bass from Leo Fender's 1953 US design patent D169062 (public domain).
 
 ## Run locally
 

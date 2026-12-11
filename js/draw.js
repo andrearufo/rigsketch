@@ -7,6 +7,9 @@
 
 import { routeCables, simplify } from './route.js';
 import { SILHOUETTES } from './silhouettes.js';
+import { ILLUSTRATIONS } from './illustrations.js';
+
+const SHAPES = { ...SILHOUETTES, ...ILLUSTRATIONS };
 
 export const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const f = n => Math.round(n * 10) / 10;
@@ -41,7 +44,7 @@ const BURST_STOPS = {
   sunburst: ['#f2b53e', '#b0501c', '#1f0d05'], cherryburst: ['#eda04a', '#b52a1c', '#3a0a06'], tobacco: ['#d49a4a', '#6a3414', '#140904'],
 };
 // One gradient per finish and silhouette, centred on the lower bout of the body.
-const BURSTS = Object.entries(BURST_STOPS).flatMap(([k, [a, b, c]]) => Object.entries(SILHOUETTES).map(([s, { w, h }]) =>
+const BURSTS = Object.entries(BURST_STOPS).flatMap(([k, [a, b, c]]) => Object.entries(SHAPES).map(([s, { w, h }]) =>
   `<radialGradient id="rs-${k}-${s}" gradientUnits="userSpaceOnUse" cx="${w / 2}" cy="${f(h * .82)}" r="${f(w * .52)}"><stop offset=".3" stop-color="${a}"/><stop offset=".67" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`)).join('');
 
 export const DEFS = `<defs>
@@ -86,12 +89,14 @@ const sideJacks = (w, y, p = {}) => ({
 const shell = (w, h, c, rx = 6) => R(0, 0, w, h, c, rx, line('#111', 2)) + R(0, 0, w, h, 'url(#rs-sheen)', rx);
 
 // ---------- guitars ----------
-// Flat silhouettes traced from public-domain drawings (tools/silhouettes.py), filled with
-// the finish: the outline is what tells a Strat from a Les Paul, no parts are drawn.
+// Each shape is a body outline filled with the finish. Shapes with an illustration
+// (tools/illustrations.py) draw its neck, pickguard and hardware on top; the others are
+// flat silhouettes traced from public-domain drawings (tools/silhouettes.py).
 function guitar(p) {
-  const key = SILHOUETTES[p.shape] ? p.shape : 'st', S = SILHOUETTES[key], c = p.color || '#1a1a1a';
+  const key = SHAPES[p.shape] ? p.shape : 'st', S = SHAPES[key], c = p.color || '#1a1a1a', I = S.img;
   const fill = GRADIENTS[c] ? `url(#rs-${c}-${key})` : c;
-  return { w: S.w, h: S.h, svg: P(S.d, fill, line('#111', 1.6)) + P(S.d, 'url(#rs-gloss)'), jacks: { out: { ...S.jack, dx: 1, dy: 0 } } };
+  const art = I ? `<image href="${I.href}" x="${I.x}" y="${I.y}" width="${I.w}" height="${I.h}"/>` : '';
+  return { w: S.w, h: S.h, svg: P(S.d, fill, I ? '' : line('#111', 1.6)) + P(S.d, 'url(#rs-gloss)') + art, jacks: { out: { ...S.jack, dx: 1, dy: 0 } } };
 }
 
 // ---------- pedals (no printed text: the caption below names them) ----------
