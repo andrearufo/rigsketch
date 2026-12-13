@@ -8,7 +8,7 @@ Draw your guitar rig in the browser: guitars, pedalboard, amps and the cables be
 
 ## Features
 
-- 100+ assets: Fender, Gibson, PRS, Ibanez, Gretsch, Martin guitars and basses; Marshall, Fender, Vox, Orange, Mesa/Boogie, Peavey, Roland, Boss, Ampeg amps and cabs; Boss, MXR, Ibanez, Dunlop, Electro-Harmonix, ProCo, Klon, Fulltone, Strymon, TC Electronic, Line 6, Digitech and more pedals; multi-FX and rack units.
+- 100+ assets: Fender, Gibson, PRS, Ibanez, Gretsch, Martin guitars and basses; Marshall, Fender, Vox, Orange, Mesa/Boogie, Peavey, Roland, Boss, Ampeg amps and cabs; Boss, MXR, Ibanez, Dunlop, Electro-Harmonix, ProCo, Klon, Fulltone, Strymon, TC Electronic, Line 6, Digitech, Mesa/Boogie, Suhr, Morley and more pedals; multi-FX and rack units.
 - Flat illustrations in the spirit of Guitar Geek: guitars as flat drawings in the finish you pick, pedals without tiny print, the name of every item in a caption underneath.
 - Everything snaps to a **20 px grid**.
 - Drag from an output jack to an input jack: the cable **routes itself** with horizontal and vertical runs around your gear. Drag any segment to adjust it.
